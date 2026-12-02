@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Shopify Store Products, Pricing & Apps Analyzer Output",
+  "description": "Structured Shopify store intelligence summaries (theme, 60+ installed apps, catalog pricing & stock KPIs) and normalized product catalog records.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Shopify Store & Product Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

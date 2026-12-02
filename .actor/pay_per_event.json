@@ -1,0 +1,21 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "events": {
+    "apify-actor-start": {
+      "eventTitle": "Actor start",
+      "eventDescription": "Minimal startup fee charged once per Actor run.",
+      "eventPriceUsd": 0.0001
+    },
+    "store-analyzed": {
+      "eventTitle": "Shopify store analyzed (Theme + 60+ Apps + Catalog KPIs)",
+      "eventDescription": "Charged per verified public Shopify store analyzed. Non-Shopify or unreachable domains are never charged.",
+      "eventPriceUsd": 0.02
+    },
+    "product-extracted": {
+      "eventTitle": "Shopify product extracted (with pricing, discount & stock)",
+      "eventDescription": "Charged per normalized product item extracted ($1.00 per 1,000 products).",
+      "eventPriceUsd": 0.001
+    }
+  }
+}

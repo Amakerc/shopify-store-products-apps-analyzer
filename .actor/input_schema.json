@@ -1,0 +1,75 @@
+{
+  "title": "Shopify Store Products, Pricing & Apps Analyzer Input",
+  "description": "Analyze any public Shopify store to extract products, variants, pricing/discount/stock KPIs, Shopify theme details, and 60+ installed Shopify apps via public Storefront JSON — zero proxy required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Shopify Store URLs or Domains",
+      "type": "array",
+      "description": "List of Shopify store domains or URLs (e.g. https://www.allbirds.com, https://www.brooklinen.com). Up to 200 stores per run.",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.allbirds.com",
+        "https://www.brooklinen.com"
+      ],
+      "default": [
+        "https://www.allbirds.com",
+        "https://www.brooklinen.com"
+      ],
+      "minItems": 1,
+      "maxItems": 200
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products to Extract per Store",
+      "type": "integer",
+      "description": "Cap products fetched per store to control pay-per-event spend ($0.001/product). Set 0 to return store summary, theme & 60+ apps only ($0.02/store).",
+      "default": 100,
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "includeCollections": {
+      "title": "Fetch Store Collections (/collections.json)",
+      "type": "boolean",
+      "description": "Fetch public collection titles and product counts for each Shopify store.",
+      "default": true
+    },
+    "detectAppsAndTheme": {
+      "title": "Detect Shopify Theme & 60+ Installed Apps",
+      "type": "boolean",
+      "description": "Inspect homepage HTML to extract Shopify.theme name/ID, myshopify domain, and 60+ marketing, review, subscription, support & payment apps.",
+      "default": true
+    },
+    "includeVariants": {
+      "title": "Include Full Variants Array per Product",
+      "type": "boolean",
+      "description": "Attach detailed SKU/variant pricing, compare-at prices, and availability arrays on each extracted product item.",
+      "default": false
+    },
+    "onlyInStock": {
+      "title": "Only Output In-Stock Products",
+      "type": "boolean",
+      "description": "Filter extracted product items to those with at least one available variant.",
+      "default": false
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Stores",
+      "type": "integer",
+      "description": "Number of Shopify stores analyzed concurrently.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 15
+    },
+    "timeoutSecs": {
+      "title": "HTTP Timeout (Seconds)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in seconds.",
+      "default": 15,
+      "minimum": 5,
+      "maximum": 45
+    }
+  },
+  "required": [
+    "storeUrls"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-store-products-apps-analyzer",
+  "title": "Shopify Store Products, Pricing & Apps Analyzer (No Proxy)",
+  "description": "Extract full Shopify product catalogs, variants, prices, discount & stock KPIs, theme details, and 60+ installed Shopify apps from any public store via /products.json & lightweight HTML — zero proxy, zero browser, Clay/n8n/MCP-ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Shopify Store Intelligence & Product Catalog Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "recordType": { "type": "string", "title": "Record Type" },
+          "storeUrl": { "type": "string", "title": "Store URL" },
+          "domain": { "type": "string", "title": "Domain" },
+          "isShopify": { "type": ["boolean", "null"], "title": "Is Shopify Store" },
+          "title": { "type": ["string", "null"], "title": "Product Title" },
+          "vendor": { "type": ["string", "null"], "title": "Vendor" },
+          "productType": { "type": ["string", "null"], "title": "Product Type" },
+          "priceMin": { "type": ["number", "null"], "title": "Min Price" },
+          "priceMax": { "type": ["number", "null"], "title": "Max Price" },
+          "discountPct": { "type": ["number", "null"], "title": "Discount %" },
+          "inStock": { "type": ["boolean", "null"], "title": "In Stock" },
+          "theme": { "type": ["object", "null"], "title": "Shopify Theme" },
+          "installedApps": { "type": ["object", "null"], "title": "Installed Shopify Apps" },
+          "catalogKpis": { "type": ["object", "null"], "title": "Catalog Pricing & Stock KPIs" },
+          "productUrl": { "type": ["string", "null"], "title": "Product URL" }
+        }
+      },
+      "views": {
+        "overview": {
+          "title": "Shopify Store & Products Overview",
+          "transformation": {
+            "fields": [
+              "recordType",
+              "domain",
+              "isShopify",
+              "title",
+              "vendor",
+              "priceMin",
+              "discountPct",
+              "inStock",
+              "installedApps",
+              "catalogKpis",
+              "productUrl"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "recordType": { "label": "Type", "format": "text" },
+              "domain": { "label": "Store", "format": "text" },
+              "title": { "label": "Product", "format": "text" },
+              "vendor": { "label": "Vendor", "format": "text" },
+              "priceMin": { "label": "Price", "format": "number" },
+              "discountPct": { "label": "Discount %", "format": "number" },
+              "inStock": { "label": "In Stock", "format": "boolean" },
+              "productUrl": { "label": "URL", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
